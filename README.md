@@ -14,6 +14,7 @@ without running the game.
 | `ModuleDebugConfig.cs` | `[GlobalClass]` `Resource` storing one module's persisted state. |
 | `DebugManagerPlugin.cs` | `[Tool]` editor plugin that mounts the dock. |
 | `DebugManagerUI.cs` / `debug_manager_ui.tscn` | The editor dock UI. |
+| `plugin.cfg` | Editor plugin descriptor; lists as **DebugLogKit** in Godot's Plugins panel. |
 
 Everything is under the `DebugLogKit` namespace. Unlike the other portable
 modules in this library, this one contains an `EditorPlugin`, so it **must**
@@ -25,11 +26,11 @@ be installed at exactly `res://addons/DebugLogKit/` — see Porting caveats.
 2. **Register the autoload** (Project Settings → Autoload), pointing directly
    at the script — there is no manager scene:
    ```
-   DebugLogger = "res://addons/DebugLogKit/DebugLogger.cs"
+   DebugLogger = "*res://addons/DebugLogKit/DebugLogger.cs"
    ```
-3. **Enable the plugin** (Project Settings → Plugins) — this module's editor
-   dock is not optional plumbing, it's how `res://addons/DebugLogKit/plugin.cfg`
-   gets loaded:
+3. **Enable the plugin** (Project Settings → Plugins) — it will be listed as
+   **DebugLogKit**. This module's editor dock is not optional plumbing, it's
+   how `res://addons/DebugLogKit/plugin.cfg` gets loaded:
    ```ini
    [editor_plugins]
    enabled=PackedStringArray("res://addons/DebugLogKit/plugin.cfg")
