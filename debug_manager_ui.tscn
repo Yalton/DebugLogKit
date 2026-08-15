@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b1t74h5m0tgox"]
 
-[ext_resource type="Script" uid="uid://di4nfjn2sgdi4" path="res://addons/debug_manager/DebugManagerUI.cs" id="1_jffjm"]
+[ext_resource type="Script" uid="uid://di4nfjn2sgdi4" path="res://addons/DebugLogKit/DebugManagerUI.cs" id="1_jffjm"]
 
 [node name="DebugManagerUI" type="Control"]
 layout_mode = 3

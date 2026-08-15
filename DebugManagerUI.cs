@@ -3,6 +3,8 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
+namespace DebugLogKit;
+
 [Tool]
 public partial class DebugManagerUI : Control
 {

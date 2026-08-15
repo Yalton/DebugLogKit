@@ -1,6 +1,8 @@
 #if TOOLS
 using Godot;
 
+namespace DebugLogKit;
+
 [Tool]
 public partial class DebugManagerPlugin : EditorPlugin
 {
@@ -9,7 +11,7 @@ public partial class DebugManagerPlugin : EditorPlugin
 
 	public override void _EnterTree()
 	{
-		var scene = GD.Load<PackedScene>("res://addons/debug_manager/debug_manager_ui.tscn");
+		var scene = GD.Load<PackedScene>("res://addons/DebugLogKit/debug_manager_ui.tscn");
 		debugManagerInstance = scene.Instantiate<Control>();
 
 		debugManagerDock = new EditorDock();

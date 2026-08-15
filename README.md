@@ -1,4 +1,4 @@
-# Debug Manager / DebugLogger (Godot C# addon)
+# DebugLogKit (Godot C# addon)
 
 A lightweight, per-module debug logging system for Godot 4 / C#. Code registers
 named "modules" and logs through them; each module can be toggled on/off
@@ -10,26 +10,37 @@ without running the game.
 
 | File | Role |
 |------|------|
-| `DebugLogger.cs` | Autoload singleton. The logging API. |
-| `DebugLogger.tscn` | Scene wrapper for the autoload. |
-| `ModuleDebugConfig.cs` | `Resource` storing one module's persisted state. |
+| `DebugLogger.cs` | Autoload singleton (script-first, no `.tscn`). The logging API. |
+| `ModuleDebugConfig.cs` | `[GlobalClass]` `Resource` storing one module's persisted state. |
 | `DebugManagerPlugin.cs` | `[Tool]` editor plugin that mounts the dock. |
 | `DebugManagerUI.cs` / `debug_manager_ui.tscn` | The editor dock UI. |
 
+Everything is under the `DebugLogKit` namespace. Unlike the other portable
+modules in this library, this one contains an `EditorPlugin`, so it **must**
+be installed at exactly `res://addons/DebugLogKit/` — see Porting caveats.
+
 ## Setup in a new project
 
-1. Drop this folder at `res://addons/debug_manager/`.
-2. Register the autoload (Project Settings → Autoload):
+1. Drop this folder at `res://addons/DebugLogKit/` (clone or copy).
+2. **Register the autoload** (Project Settings → Autoload), pointing directly
+   at the script — there is no manager scene:
    ```
-   DebugLogger = "res://addons/debug_manager/DebugLogger.tscn"
+   DebugLogger = "res://addons/DebugLogKit/DebugLogger.cs"
    ```
-3. (Optional) Enable the **Debug Manager** plugin in Project Settings → Plugins
-   to get the editor dock.
+3. **Enable the plugin** (Project Settings → Plugins) — this module's editor
+   dock is not optional plumbing, it's how `res://addons/DebugLogKit/plugin.cfg`
+   gets loaded:
+   ```ini
+   [editor_plugins]
+   enabled=PackedStringArray("res://addons/DebugLogKit/plugin.cfg")
+   ```
 
 ## Usage
 
 In a node's `_Ready()`:
 ```csharp
+using DebugLogKit;
+
 private const string MODULE_NAME = "MySystem";
 
 public override void _Ready()
@@ -45,30 +56,30 @@ DebugLogger.Instance.Error(MODULE_NAME, "broke");
 ```
 In dev builds (`OS.HasFeature("dev")`) all modules are force-enabled.
 
-## ⚠️ Porting note: DebugDraw3D dependency
+## Porting caveats
 
-`DebugLogger.cs` syncs an external addon on one line:
+The former hard dependency on the DebugDraw3D addon is gone; `DebugEnabled`
+now emits `DebugEnabledChanged(bool)` and a host project wires its own sync if
+it wants one:
 ```csharp
-DebugDraw3D.DebugEnabled = DebugEnabled;   // ~line 46
+DebugLogger.Instance.DebugEnabledChanged += on => DebugDraw3D.DebugEnabled = on;
 ```
-`DebugDraw3D` is a separate GDExtension addon. If your target project does **not**
-have it installed, this line will fail to compile. To port into such a project,
-**delete that single line** (the logger is otherwise fully self-contained).
-
-Optional zero-edit alternative: guard it with a compile symbol —
-`#if DEBUGDRAW3D` / `#endif` around the line — and define `DEBUGDRAW3D` in the
-`.csproj` of any project that actually has the addon. Left unguarded here to keep
-the live file untouched.
+This module contains an EditorPlugin, so unlike the other modules it must be
+installed at `res://addons/DebugLogKit/` exactly. Namespacing
+`ModuleDebugConfig` invalidates `.tres` toggle files written by pre-rename
+builds — toggles reset once, then persist normally. Writes
+`user://debug_modules/`. Force-enables all modules when
+`OS.HasFeature("dev")`.
 
 ## Shipping as a submodule
 
 ```bash
-# from a copy of just the addons/debug_manager contents
-git init && git add . && git commit -m "Debug Manager addon"
+# from a copy of just the addons/DebugLogKit contents
+git init && git add . && git commit -m "DebugLogKit addon"
 git remote add origin <your-remote-url>
 git push -u origin main
 
 # in the consuming project
-git rm -r addons/debug_manager        # if it was committed inline first
-git submodule add <your-remote-url> addons/debug_manager
+git rm -r addons/DebugLogKit        # if it was committed inline first
+git submodule add <your-remote-url> addons/DebugLogKit
 ```

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbbyrfa57xotp"
-path="res://.godot/imported/mom_I_pissed_the_bed.png-fb6e9a87ea63d6e73c5b8d2e1cf54210.ctex"
+path="res://.godot/imported/mom_I_pissed_the_bed.png-6e2f0a9f3a8890fb4e6d95bebc1330f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/debug_manager/mom_I_pissed_the_bed.png"
-dest_files=["res://.godot/imported/mom_I_pissed_the_bed.png-fb6e9a87ea63d6e73c5b8d2e1cf54210.ctex"]
+source_file="res://addons/DebugLogKit/mom_I_pissed_the_bed.png"
+dest_files=["res://.godot/imported/mom_I_pissed_the_bed.png-6e2f0a9f3a8890fb4e6d95bebc1330f2.ctex"]
 
 [params]
 

@@ -2,9 +2,27 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
+namespace DebugLogKit;
+
 public partial class DebugLogger : Node
 {
-	[Export] public bool DebugEnabled { get; set; } = false;
+	[Signal]
+	public delegate void DebugEnabledChangedEventHandler(bool enabled);
+
+	private bool _debugEnabled;
+
+	[Export]
+	public bool DebugEnabled
+	{
+		get => _debugEnabled;
+		set
+		{
+			if (_debugEnabled == value) return;
+			_debugEnabled = value;
+			EmitSignal(SignalName.DebugEnabledChanged, value);
+		}
+	}
+
 	[Export] public bool DisableFileWriting { get; set; } = false;
 	private static DebugLogger _instance;
 	public static DebugLogger Instance => _instance;
@@ -41,9 +59,6 @@ public partial class DebugLogger : Node
 				dir.MakeDir(MODULE_CONFIG_PATH);
 			}
 		}
-
-		// Sync DebugDraw3D with our global debug state
-		DebugDraw3D.DebugEnabled = DebugEnabled;
 
 		// Poll .tres configs so toggles made in the editor plugin panel propagate to the running game.
 		// Skipped in dev builds — RegisterModule already force-enables everything; reloading from disk

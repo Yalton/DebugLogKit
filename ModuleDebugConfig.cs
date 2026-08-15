@@ -1,5 +1,7 @@
 using Godot;
 
+namespace DebugLogKit;
+
 [Tool]
 [GlobalClass]
 public partial class ModuleDebugConfig : Resource
