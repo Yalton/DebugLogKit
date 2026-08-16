@@ -20,6 +20,24 @@ Everything is under the `DebugLogKit` namespace. Unlike the other portable
 modules in this library, this one contains an `EditorPlugin`, so it **must**
 be installed at exactly `res://addons/DebugLogKit/` — see Porting caveats.
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/DebugLogKit.git addons/DebugLogKit
+```
+
+Or copy the folder into `res://addons/DebugLogKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/DebugLogKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## Setup in a new project
 
 1. Drop this folder at `res://addons/DebugLogKit/` (clone or copy).
@@ -72,15 +90,3 @@ builds — toggles reset once, then persist normally. Writes
 `user://debug_modules/`. Force-enables all modules when
 `OS.HasFeature("dev")`.
 
-## Shipping as a submodule
-
-```bash
-# from a copy of just the addons/DebugLogKit contents
-git init && git add . && git commit -m "DebugLogKit addon"
-git remote add origin <your-remote-url>
-git push -u origin main
-
-# in the consuming project
-git rm -r addons/DebugLogKit        # if it was committed inline first
-git submodule add <your-remote-url> addons/DebugLogKit
-```
