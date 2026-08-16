@@ -39,6 +39,14 @@ public partial class DebugLogger : Node
 		Debug
 	}
 
+	public override void _ExitTree()
+	{
+		// Clear the static on teardown so a scene reload cannot leave Instance
+		// pointing at a freed object. Guarded so a second live instance does not
+		// null out the one that is actually current.
+		if (_instance == this) _instance = null;
+	}
+
 	public override void _Ready()
 	{
 		_instance = this;
