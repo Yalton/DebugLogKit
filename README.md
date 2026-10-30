@@ -22,37 +22,38 @@ be installed at exactly `res://addons/DebugLogKit/` — see Porting caveats.
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/DebugLogKit.git addons/DebugLogKit
+git submodule add -b stitchability git@repo.billbert.co:yalt/DebugLogKit.git addons/DebugLogKit
 ```
 
-Or copy the folder into `res://addons/DebugLogKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+## Wiring
 
-If you already committed the folder inline, `git rm -r --cached addons/DebugLogKit`
-first; `git submodule add` refuses a path that is already in the index.
+Register the autoload in `project.godot`:
 
-## Setup in a new project
+```ini
+[autoload]
+DebugLogger="*res://addons/DebugLogKit/DebugLogger.cs"
+```
 
-1. Drop this folder at `res://addons/DebugLogKit/` (clone or copy).
-2. **Register the autoload** (Project Settings → Autoload), pointing directly
-   at the script — there is no manager scene:
-   ```
-   DebugLogger = "*res://addons/DebugLogKit/DebugLogger.cs"
-   ```
-3. **Enable the plugin** (Project Settings → Plugins) — it will be listed as
-   **DebugLogKit**. This module's editor dock is not optional plumbing, it's
-   how `res://addons/DebugLogKit/plugin.cfg` gets loaded:
-   ```ini
-   [editor_plugins]
-   enabled=PackedStringArray("res://addons/DebugLogKit/plugin.cfg")
-   ```
+Then use it:
+
+```csharp
+using DebugLogKit;
+
+private const string MODULE_NAME = "MySystem";
+
+public override void _Ready()
+{
+    DebugLogger.Instance.RegisterModule(MODULE_NAME, defaultEnabled: false);  // autoload prints "[DebugLogKit] live"
+    DebugLogger.Instance.Debug(MODULE_NAME, "started");
+}
+```
+
+Running the game prints `[DebugLogKit] live` once.
+
+Optional editor dock: also enable the plugin (Project Settings → Plugins →
+**DebugLogKit**), which loads `res://addons/DebugLogKit/plugin.cfg`. The kit must
+be installed at exactly `res://addons/DebugLogKit/`.
 
 ## Usage
 

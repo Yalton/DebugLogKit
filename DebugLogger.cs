@@ -6,6 +6,7 @@ namespace DebugLogKit;
 
 public partial class DebugLogger : Node
 {
+	private static bool _liveMarkerPrinted;
 	[Signal]
 	public delegate void DebugEnabledChangedEventHandler(bool enabled);
 
@@ -49,6 +50,11 @@ public partial class DebugLogger : Node
 
 	public override void _Ready()
 	{
+		if (!_liveMarkerPrinted)
+		{
+			_liveMarkerPrinted = true;
+			GD.Print("[DebugLogKit] live");
+		}
 		_instance = this;
 
 		// Dev preset force-enables global debug + every module regardless of the
