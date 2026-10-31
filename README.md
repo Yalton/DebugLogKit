@@ -38,14 +38,18 @@ DebugLogger="*res://addons/DebugLogKit/DebugLogger.cs"
 Then use it:
 
 ```csharp
+using Godot;
 using DebugLogKit;
 
-private const string MODULE_NAME = "MySystem";
-
-public override void _Ready()
+public partial class Main : Node
 {
-    DebugLogger.Instance.RegisterModule(MODULE_NAME, defaultEnabled: false);  // autoload prints "[DebugLogKit] live"
-    DebugLogger.Instance.Debug(MODULE_NAME, "started");
+    private const string MODULE_NAME = "MySystem";
+
+    public override void _Ready()
+    {
+        DebugLogger.Instance.RegisterModule(MODULE_NAME, defaultEnabled: false);  // autoload prints "[DebugLogKit] live"
+        DebugLogger.Instance.Debug(MODULE_NAME, "started");
+    }
 }
 ```
 
