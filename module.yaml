@@ -5,7 +5,7 @@ summary: "Per-module debug logging that can be toggled on and off and is saved b
 replaces:
   - "a debug print wrapper with on/off switches per system"
   - "saving which debug channels are enabled"
-install: "git submodule add -b stitchability git@repo.billbert.co:yalt/DebugLogKit.git addons/DebugLogKit"
+install: "git submodule add git@repo.billbert.co:artifactory/DebugLogKit.git addons/DebugLogKit"
 setup:
   - "project.godot [autoload]: DebugLogger=\"*res://addons/DebugLogKit/DebugLogger.cs\""
 entry:

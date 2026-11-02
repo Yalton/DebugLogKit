@@ -23,7 +23,7 @@ be installed at exactly `res://addons/DebugLogKit/` — see Porting caveats.
 ## Install
 
 ```bash
-git submodule add -b stitchability git@repo.billbert.co:yalt/DebugLogKit.git addons/DebugLogKit
+git submodule add git@repo.billbert.co:artifactory/DebugLogKit.git addons/DebugLogKit
 ```
 
 ## Wiring
